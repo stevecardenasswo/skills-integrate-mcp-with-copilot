@@ -29,25 +29,37 @@ header h1 {
 }
 
 main {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 30px;
-  justify-content: center;
+  padding: 20px 0;
 }
 
-@media (min-width: 768px) {
-  main {
-    grid-template-columns: 2fr 1fr;
-  }
+#message {
+  max-width: 800px;
+  margin: 0 auto 20px;
 }
 
 section {
-  background-color: white;
-  padding: 20px;
-  border-radius: 5px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  max-width: 500px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+#activities-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 10px;
+}
+
+/* Responsive grid layout */
+@media (min-width: 640px) {
+  #activities-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  #activities-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 section h3 {
@@ -58,46 +70,104 @@ section h3 {
 }
 
 .activity-card {
-  margin-bottom: 15px;
-  padding: 15px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  background-color: #f9f9f9;
+  background-color: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.activity-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .activity-card h4 {
-  margin-bottom: 10px;
-  color: #0066cc;
+  margin-bottom: 12px;
+  color: #1a237e;
+  font-size: 20px;
 }
 
 .activity-card p {
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+  line-height: 1.5;
 }
 
-/* New styles for participants section */
+.activity-info {
+  flex-grow: 1;
+}
+
+.activity-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.activity-meta p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.spots-indicator {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.spots-available {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.spots-limited {
+  background-color: #fff3e0;
+  color: #e65100;
+}
+
+.spots-full {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+/* Participants section */
 .participants-container {
-  margin-top: 15px;
-  padding-top: 12px;
-  border-top: 1px dashed #ccc;
+  margin-top: 12px;
 }
 
 .participants-section h5 {
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   color: #1a237e;
-  font-size: 16px;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .participants-section ul {
   list-style-type: none;
-  padding-left: 5px;
+  padding-left: 0;
+  max-height: 150px;
+  overflow-y: auto;
 }
 
 .participants-section ul li {
-  padding: 4px 0;
+  padding: 6px 8px;
+  margin-bottom: 4px;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  font-size: 13px;
 }
 
 /* Remove the bullet point pseudo-element */
@@ -128,25 +198,8 @@ section h3 {
 .participants-section p {
   color: #777;
   font-style: italic;
-}
-
-.form-group {
-  margin-bottom: 15px;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 5px;
-  font-weight: bold;
-}
-
-.form-group input,
-.form-group select {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  font-size: 16px;
+  font-size: 13px;
+  margin: 0;
 }
 
 button {
@@ -162,6 +215,64 @@ button {
 
 button:hover {
   background-color: #3949ab;
+}
+
+.register-btn {
+  width: 100%;
+  background-color: #1a237e;
+  color: white;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 10px;
+}
+
+.register-btn:hover:not(:disabled) {
+  background-color: #3949ab;
+  transform: scale(1.02);
+}
+
+.register-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.register-form {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 2px solid #e0e0e0;
+}
+
+.register-form input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.register-form .form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.register-form .form-actions button {
+  flex: 1;
+  padding: 10px;
+}
+
+.cancel-btn {
+  background-color: #757575;
+}
+
+.cancel-btn:hover {
+  background-color: #616161;
 }
 
 .message {
